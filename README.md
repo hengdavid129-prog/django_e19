@@ -53,3 +53,60 @@ INSTALLED_APPS = [
 # ... other default apps ...
 'blog', # <-- We must register our new app here!
 ]
+
+# Tamplates
+A Django Template is exactly like that pre-printed invitation. It is a
+standard HTML file sprinkled with special "Django logic" (variables and
+tags) that act as placeholders. When a user requests a page, Django takes
+this template, fills in the blanks with fresh data from your database, and
+sends a complete HTML page to the user's browser.
+
+1. Creating a Template
+    your_app_name/templates/your_app_name/
+
+    Let's create a simple template named hello.html:
+    <!-- myapp/templates/myapp/hello.html -->
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>My First Template</title>
+    </head>
+    <body>
+        <h1>Welcome to my awesome Django app!</h1>
+        <p>This page is powered by a template.</p>
+    </body>
+    </html>
+
+    When you wire this view up to a URL, visiting that URL will display your
+    HTML page!
+
+2. Using a Template
+    
+Passing Data to a Template
+A static HTML page is boring. Let's make it dynamic by passing data from
+our Python view into our HTML template. We do this using a Context
+Dictionary.
+The View:
+# myapp/views.py
+from django.shortcuts import render
+def profile_view(request):
+
+# This is our context dictionary.
+# Keys are the variable names in the template, values are the actual data.
+context_data = {
+    'username': 'SuperCoder99',
+    'age': 25,
+    'is_premium': True
+}
+
+# Pass the context as the third argument to render
+
+return render(request,'myapp/profile.html', context_data)
+
+The Template:
+To output these variables in your HTML, use double curly braces {{ variable_name }}.
+
+<!-- myapp/templates/myapp/profile.html -->
+<h1>User Profile</h1>
+<p>Welcome back, <strong>{{ username }}</strong>!</p>
+<p>You are {{ age }} years old.</p>
