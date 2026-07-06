@@ -110,3 +110,7 @@ To output these variables in your HTML, use double curly braces {{ variable_name
 <h1>User Profile</h1>
 <p>Welcome back, <strong>{{ username }}</strong>!</p>
 <p>You are {{ age }} years old.</p>
+
+
+<!-- empty case in python -->
+<!-- 0 none empty string empty collection false -->

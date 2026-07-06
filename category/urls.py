@@ -1,8 +1,9 @@
 from django.urls import path
 from . import views
+app_name = 'category'
 
 urlpatterns = [
-    path('category/', views.index, name='category.index'),
-    path('category/create', views.create, name='category.create'),
-    path('category/edit/<int:id>', views.edit, name='category.edit'),
+    path('category/', views.index, name='index'),
+    path('category/create', views.create, name='create'),
+    path('category/edit/<int:id>', views.edit, name='edit'),
 ]
