@@ -1,4 +1,6 @@
 from django.shortcuts import render, redirect
+from .form import CategoryForm
+
 
 categories = [
     {
@@ -17,18 +19,34 @@ categories = [
 
 # Create your views here.
 def index(request):
-
     return render(request, "category/index.html", {"categories": categories})
 
+# # Using HTML Form
+# def create(request):
+#     if request.method == "POST":
+#         name = request.POST.get('name')
+
+#         if name:
+#             print(f"Category Name {name}")
+#             return redirect('category:index');
+
+#     return render(request, "category/create.html")
+
 def create(request):
-    if request.method == "POST":
-        name = request.POST.get('name')
+    if request.method == 'POST':
+        form = CategoryForm(request.POST)
 
-        if name:
-            print(f"Category Name {name}")
-            return redirect('category:index');
+        if form.is_valid():
+            name = form.cleaned_data.get('name')
+            print(f"Category Name: {name}")
+            return redirect('category:index')
 
-    return render(request, "category/create.html")
+    else:
+        form = CategoryForm()
+
+    return render(request, "category/create.html", {'form':form})
+
+
 
 def edit(request, id):
 
