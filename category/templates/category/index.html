@@ -30,14 +30,14 @@
                 </tr>
               </thead>
               <tbody>
-                {% for item in categories %}
+                {% for item in data %}
                   <tr>
                     <td>{{ forloop.counter }}</td>
                     <td>{{ item.name }}</td>
                     <td>
                       <a
                         class="btn btn-primary btn-sm"
-                        href="{% url "category:edit" id=item.id %}"
+                        href="{% url "category:edit" item.id %}"
                         role="button"
                         >Edit</a
                       >
